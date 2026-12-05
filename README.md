@@ -6,7 +6,7 @@
 
 i learn by building. this is where my experiments, side quests and finished things end up.
 
-<a href="https://dipannshuuuu.web.app">portfolio</a> · <a href="https://www.linkedin.com/in/dipanshu-singh-86b2ba444/">linkedin</a> · <a href="mailto:diipanshuuuu@gmail.com">email</a> · <a href="https://dipannshuuuu.web.app/resume.pdf">résumé</a> · <a href="https://discord.com/users/1287480096806011007">discord</a>
+<a href="https://diipanshuuuu.web.app">portfolio</a> · <a href="https://www.linkedin.com/in/dipanshu-singh-86b2ba444/">linkedin</a> · <a href="mailto:diipanshuuuu@gmail.com">email</a> · <a href="https://diipanshuuuu.web.app/resume.pdf">résumé</a> · <a href="https://discord.com/users/1287480096806011007">discord</a>
 
 <br />
 
@@ -56,4 +56,4 @@ class Dipanshu:
 <br />
 <br />
 
-<sub>psst, press <kbd>/</kbd> on <a href="https://dipannshuuuu.web.app">my portfolio</a> and try <code>sudo hire-me</code></sub>
+<sub>psst, press <kbd>/</kbd> on <a href="https://diipanshuuuu.web.app">my portfolio</a> and try <code>sudo hire-me</code></sub>
