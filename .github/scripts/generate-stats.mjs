@@ -83,6 +83,57 @@ const MONTHS = [
   "Dec",
 ];
 
+// Official GitHub Linguist colors used when falling back to REST /languages
+const LANGUAGE_COLORS = {
+  TypeScript: "#3178c6",
+  JavaScript: "#f1e05a",
+  Python: "#3572A5",
+  CSS: "#663399",
+  HTML: "#e34c26",
+  Shell: "#89e051",
+  Rust: "#dea584",
+  "C++": "#f34b7d",
+  C: "#555555",
+  "C#": "#178600",
+  Go: "#00ADD8",
+  Java: "#b07219",
+  Kotlin: "#A97BFF",
+  Swift: "#F05138",
+  Ruby: "#701516",
+  PHP: "#4F5D95",
+  Dart: "#00B4AB",
+  Vue: "#41b883",
+  Svelte: "#ff3e00",
+  SCSS: "#c6538c",
+  Sass: "#a53b70",
+  Less: "#1d365d",
+  Astro: "#ff5a03",
+  MDX: "#fcb32c",
+  Lua: "#000080",
+  R: "#198CE7",
+  "Jupyter Notebook": "#DA5B0B",
+  Dockerfile: "#384d54",
+  Makefile: "#427819",
+  CMake: "#DA3434",
+  Nix: "#7e7eff",
+  Zig: "#ec915c",
+  Elixir: "#6e4a7e",
+  Haskell: "#5e5086",
+  Scala: "#c22d40",
+  Perl: "#0298c3",
+  PowerShell: "#012456",
+  Batchfile: "#C1F12E",
+  SQL: "#e38c00",
+  PLpgSQL: "#336790",
+  Solidity: "#AA6746",
+  "Objective-C": "#438eff",
+  GLSL: "#5686a5",
+  WGSL: "#1a5e9a",
+  CUDA: "#3A4E3A",
+  Assembly: "#6E4C13",
+  TeX: "#3D6117",
+};
+
 function escapeXml(str) {
   return String(str)
     .replaceAll("&", "&amp;")
@@ -142,6 +193,86 @@ async function graphql(query, variables, retries = 3) {
     }
   }
   throw lastErr;
+}
+
+async function restGet(url, retries = 3) {
+  let useAuth = true;
+  let lastErr;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const headers = {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "diipanshuuuu-profile-stats",
+      };
+      if (useAuth) {
+        headers.Authorization = `Bearer ${TOKEN}`;
+      }
+      const res = await fetch(url, { headers });
+
+      // Repo-scoped Actions GITHUB_TOKEN returns 403 on other public repos;
+      // retry once unauthenticated to read public repo metadata/languages.
+      if (res.status === 403 && useAuth) {
+        useAuth = false;
+        attempt -= 1;
+        continue;
+      }
+
+      if (res.status >= 500 && attempt < retries) {
+        await new Promise((r) => setTimeout(r, attempt * 1000));
+        continue;
+      }
+
+      if (!res.ok) {
+        throw new Error(`GitHub REST HTTP ${res.status} for ${url}: ${await res.text()}`);
+      }
+
+      return { data: await res.json(), link: res.headers.get("link") || "" };
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, attempt * 1000));
+        continue;
+      }
+    }
+  }
+  throw lastErr;
+}
+
+function parseNextLink(linkHeader) {
+  const match = linkHeader.match(/<([^>]+)>;\s*rel="next"/);
+  return match ? match[1] : null;
+}
+
+async function fetchReposViaRest(login) {
+  const rawRepos = [];
+  let url = `https://api.github.com/users/${encodeURIComponent(login)}/repos?type=owner&per_page=100`;
+  while (url) {
+    const { data, link } = await restGet(url);
+    rawRepos.push(...data.filter((r) => !r.fork));
+    url = parseNextLink(link);
+  }
+
+  const repos = [];
+  const batchSize = 5;
+  for (let i = 0; i < rawRepos.length; i += batchSize) {
+    const slice = rawRepos.slice(i, i + batchSize);
+    const batch = await Promise.all(
+      slice.map(async (r) => {
+        const { data: langMap } = await restGet(r.languages_url);
+        const edges = Object.entries(langMap).map(([name, size]) => ({
+          size,
+          node: { name, color: LANGUAGE_COLORS[name] || "#858585" },
+        }));
+        return {
+          stargazers: { totalCount: r.stargazers_count ?? 0 },
+          languages: { edges },
+        };
+      })
+    );
+    repos.push(...batch);
+  }
+
+  return repos;
 }
 
 async function fetchProfileAndRepos(login) {
@@ -207,15 +338,29 @@ async function fetchProfileAndRepos(login) {
     throw new Error(`GitHub user "${login}" not found.`);
   }
 
-  const repos = [];
-  let cursor = null;
-  let hasNextPage = true;
-  while (hasNextPage) {
-    const page = await graphql(reposQuery, { login, cursor });
-    const conn = page.user.repositories;
-    repos.push(...conn.nodes);
-    hasNextPage = conn.pageInfo.hasNextPage;
-    cursor = conn.pageInfo.endCursor;
+  let repos = [];
+  try {
+    if (process.env.FORCE_REST_REPOS === "1") {
+      throw new Error("Resource not accessible by integration");
+    }
+    let cursor = null;
+    let hasNextPage = true;
+    while (hasNextPage) {
+      const page = await graphql(reposQuery, { login, cursor });
+      const conn = page.user.repositories;
+      repos.push(...conn.nodes);
+      hasNextPage = conn.pageInfo.hasNextPage;
+      cursor = conn.pageInfo.endCursor;
+    }
+  } catch (err) {
+    if (String(err.message).includes("Resource not accessible by integration")) {
+      console.log(
+        "GraphQL repos query blocked by repo-scoped token; falling back to public REST API."
+      );
+      repos = await fetchReposViaRest(login);
+    } else {
+      throw err;
+    }
   }
 
   return { user, repos };
