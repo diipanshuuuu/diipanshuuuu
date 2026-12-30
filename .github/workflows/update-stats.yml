@@ -1,0 +1,46 @@
+name: Update GitHub Stats
+
+on:
+  schedule:
+    # Run daily at 00:15 UTC (right after GitHub's UTC contribution day rolls over)
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-github-stats
+  cancel-in-progress: true
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate stats SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node .github/scripts/generate-stats.mjs
+
+      - name: Commit and push if changed
+        run: |
+          if [ -z "$(git status --porcelain assets/stats)" ]; then
+            echo "No stat changes detected."
+            exit 0
+          fi
+          # Use an unlinked noreply address so automated updates don't add bot
+          # contributors or artificially inflate the personal contribution streak.
+          git config user.name "Dipanshu Singh"
+          git config user.email "stats-sync@diipanshuuuu.invalid"
+          git add assets/stats
+          git commit -m "chore(stats): update GitHub stats SVGs"
+          git push

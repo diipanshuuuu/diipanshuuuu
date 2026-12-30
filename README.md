@@ -35,22 +35,22 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=diipanshuuuu&show_icons=true&count_private=true&theme=darcula&hide_border=true&bg_color=00000000" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=diipanshuuuu&show_icons=true&count_private=true&theme=default&hide_border=true&bg_color=00000000" />
-    <img height="170" src="https://github-readme-stats.vercel.app/api?username=diipanshuuuu&show_icons=true&count_private=true&theme=darcula&hide_border=true&bg_color=00000000" alt="Dipanshu's GitHub Stats" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats/github-stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats/github-stats-light.svg" />
+    <img height="170" src="assets/stats/github-stats-dark.svg" alt="Dipanshu's GitHub Stats" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=diipanshuuuu&layout=compact&langs_count=6&theme=darcula&hide_border=true&bg_color=00000000" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=diipanshuuuu&layout=compact&langs_count=6&theme=default&hide_border=true&bg_color=00000000" />
-    <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=diipanshuuuu&layout=compact&langs_count=6&theme=darcula&hide_border=true&bg_color=00000000" alt="Dipanshu's Top Languages" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats/top-langs-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats/top-langs-light.svg" />
+    <img height="170" src="assets/stats/top-langs-dark.svg" alt="Dipanshu's Top Languages" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=diipanshuuuu&theme=darcula&hide_border=true&background=FFFFFF00" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=diipanshuuuu&theme=default&hide_border=true&background=FFFFFF00" />
-    <img height="170" src="https://streak-stats.demolab.com/?user=diipanshuuuu&theme=darcula&hide_border=true&background=FFFFFF00" alt="Dipanshu's GitHub Streak" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats/streak-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats/streak-light.svg" />
+    <img height="170" src="assets/stats/streak-dark.svg" alt="Dipanshu's GitHub Streak" />
   </picture>
 </p>
 
