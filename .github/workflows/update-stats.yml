@@ -33,14 +33,12 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if [ -z "$(git status --porcelain assets/stats)" ]; then
-            echo "No stat changes detected."
+          if [ -z "$(git status --porcelain assets/stats README.md)" ]; then
+            echo "No changes detected."
             exit 0
           fi
-          # Use an unlinked noreply address so automated updates don't add bot
-          # contributors or artificially inflate the personal contribution streak.
           git config user.name "Dipanshu Singh"
-          git config user.email "stats-sync@diipanshuuuu.invalid"
-          git add assets/stats
-          git commit -m "chore(stats): update GitHub stats SVGs"
+          git config user.email "tmhkwkdh56@privaterelay.appleid.com"
+          git add assets/stats README.md
+          git commit -m "chore(stats): daily stats sync [skip ci]"
           git push

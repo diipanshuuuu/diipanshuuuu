@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,6 +15,7 @@ if (!TOKEN) {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.resolve(__dirname, "../../assets/stats");
+const README_PATH = path.resolve(__dirname, "../../README.md");
 
 const FONT_STACK =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, Helvetica, Arial, sans-serif';
@@ -805,6 +806,16 @@ async function main() {
       writeFile(path.join(OUT_DIR, file), content, "utf8")
     )
   );
+
+  // Update the hidden daily-sync marker in README.md once per UTC day
+  const readme = await readFile(README_PATH, "utf8");
+  const syncMarker = `<!-- daily-sync: ${todayStr} -->`;
+  const updatedReadme = /<!-- daily-sync: .*? -->/.test(readme)
+    ? readme.replace(/<!-- daily-sync: .*? -->/, syncMarker)
+    : `${readme.trimEnd()}\n\n${syncMarker}\n`;
+  if (updatedReadme !== readme) {
+    await writeFile(README_PATH, updatedReadme, "utf8");
+  }
 
   console.log(
     `Generated ${outputs.length} SVGs for ${USERNAME}: stars=${stars}, commits=${commits}, prs=${prs}, issues=${issues}, contributedTo=${contributedTo}, rank=${rank.level}, totalContribs=${streak.totalContributions}, currentStreak=${streak.current.length}, longestStreak=${streak.longest.length}`
