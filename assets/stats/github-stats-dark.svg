@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="467" height="195" viewBox="0 0 467 195" fill="none" role="img" aria-labelledby="titleId descId">
   <title id="titleId">Dipanshu Singh&#39;s GitHub Stats, Rank: C+</title>
-  <desc id="descId">Total Stars Earned: 2, Total Commits (last year): 67, Total PRs: 26, Total Issues: 1, Contributed to (last year): 4</desc>
+  <desc id="descId">Total Stars Earned: 2, Total Commits (last year): 68, Total PRs: 26, Total Issues: 1, Contributed to (last year): 4</desc>
   <style>
     .header { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, Helvetica, Arial, sans-serif; fill: #BA5F17; }
     .stat { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, Helvetica, Arial, sans-serif; fill: #BEBEBE; }
     .rank-text { font: 800 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, Helvetica, Arial, sans-serif; fill: #BEBEBE; }
     .icon { fill: #84628F; }
     .rank-rim { stroke: #BA5F17; fill: none; stroke-width: 6; opacity: 0.2; }
-    .rank-arc { stroke: #BA5F17; fill: none; stroke-width: 6; stroke-linecap: round; opacity: 0.85; stroke-dasharray: 251.33; stroke-dashoffset: 215.43; }
+    .rank-arc { stroke: #BA5F17; fill: none; stroke-width: 6; stroke-linecap: round; opacity: 0.85; stroke-dasharray: 251.33; stroke-dashoffset: 215.34; }
   </style>
   <g transform="translate(25, 35)">
     <text x="0" y="0" class="header">Dipanshu Singh&#39;s GitHub Stats</text>
@@ -30,7 +30,7 @@
         <path fill-rule="evenodd" d="M1.643 3.143L.427 1.927A.25.25 0 000 2.104V5.75c0 .138.112.25.25.25h3.646a.25.25 0 00.177-.427L2.715 4.215a6.5 6.5 0 11-1.18 4.458.75.75 0 10-1.493.154 8.001 8.001 0 101.6-5.684zM7.75 4a.75.75 0 01.75.75v2.992l2.028.812a.75.75 0 01-.557 1.392l-2.5-1A.75.75 0 017 8.25v-3.5A.75.75 0 017.75 4z"/>
       </svg>
       <text class="stat" x="25" y="12.5">Total Commits (last year):</text>
-      <text class="stat" x="235" y="12.5">67</text>
+      <text class="stat" x="235" y="12.5">68</text>
     </g>
     <g transform="translate(25, 50)">
       <svg class="icon" viewBox="0 0 16 16" width="16" height="16">
